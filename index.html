@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Convierte archivos XML del ATS del SRI a Excel directamente en tu navegador.">
   <title>Conversor XML ATS a Excel</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/Convertidor-XML-a-Excel/CSS/styles.css">
   <link rel="shortcut icon" href="/Convertidor-XML-a-Excel/Kirbo.ico"/> <!-- Esta seccion es para colocar un icono que representa a toda la pagina en general -->
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-  <script src="funciones.js" defer></script>
+  <script src="/Convertidor-XML-a-Excel/JS/funciones.js" defer></script>
+  <script type="text/javascript" src="/Convertidor-XML-a-Excel/JS/include.js" defer></script> <!-- Conecta el archivo js para ser usado en la pagina --><!-- Este sj contiene la funcion de insertar el nav, footer y la pantalla de carga a la pagina-->
 </head>
 <body>
+  <div id="loading"></div> <!-- Inserta una pantalla de carga -->
   <main class="container">
     <header class="hero">
       <div class="brand-icon" aria-hidden="true">XLSX</div>
@@ -47,9 +49,11 @@
         <span>Procesando el XML y creando el Excel...</span>
       </div>
       <div class="message" id="message" role="status" aria-live="polite"></div>
-    </section>
 
-    <footer>El procesamiento se realiza localmente en tu navegador. No se guarda ni se transmite el XML.</footer>
+      <div class="separator"><span></span></div>
+
+      <div id="footer"></div> <!-- Inserta el pie de pagina -->
+    </section>
   </main>
 </body>
 </html>
