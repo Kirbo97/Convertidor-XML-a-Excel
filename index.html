@@ -1,59 +1,66 @@
+
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">   <!-- Para usar la escritura latina -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Convierte archivos XML del ATS del SRI a Excel directamente en tu navegador.">
-  <title>Conversor XML ATS a Excel</title>
-  <link rel="stylesheet" href="/Convertidor-XML-a-Excel/CSS/styles.css">
-  <link rel="shortcut icon" href="/Convertidor-XML-a-Excel/IMG/Kirbo.ico"/> <!-- Esta seccion es para colocar un icono que representa a toda la pagina en general -->
-  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-  <script src="/Convertidor-XML-a-Excel/JS/funciones.js" defer></script>
-  <script type="text/javascript" src="/Convertidor-XML-a-Excel/JS/include.js" defer></script> <!-- Conecta el archivo js para ser usado en la pagina --><!-- Este sj contiene la funcion de insertar el nav, footer y la pantalla de carga a la pagina-->
-</head>
-<body>
-  <div id="loading"></div> <!-- Inserta una pantalla de carga -->
-  <main class="container">
-    <header class="hero">
-      <div class="brand-icon" aria-hidden="true">XLSX</div>
-      <h1>Conversor de Reportes ATS de XML a Excel</h1>
-      <p class="intro">Este conversor solo funciona con los XML de los Reportes de ATS, cualquier otro no generara el excel correctamente.</p>
-    </header>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convierte archivos XML del ATS del SRI a Excel directamente en tu navegador.">
+    <title>Conversor XML ATS a Excel</title>
+    <link rel="stylesheet" href="/Convertidor-XML-a-Excel/CSS/styles.css">
+    <link rel="shortcut icon" href="/Convertidor-XML-a-Excel/IMG/Kirbo.ico"/>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="/Convertidor-XML-a-Excel/JS/funciones.js" defer></script>
+    <script src="/Convertidor-XML-a-Excel/JS/include.js" defer></script>
+  </head>
 
-    <section class="panel">
-      <div class="section-heading">
-        <div>
-          <h2>1. Carga tu XML</h2>
-          <p>Elige un archivo .xml o pega el texto completo del XML.</p>
+  <body>
+
+    <div id="loading"></div>
+
+    <main class="container">
+
+      <header class="hero">
+        <div> <img src="/Convertidor-XML-a-Excel/IMG/Conversor XML a Excel ATS SRI.png" width="85px" height="75px"/> </div>
+
+        <h1>Conversor de Reportes ATS de XML a Excel</h1>
+
+        <p class="intro">
+          Este conversor solo funciona con los XML de los Reportes de ATS,
+          cualquier otro no generará el Excel correctamente.
+        </p>
+      </header>
+
+      <section class="panel">
+
+        <div class="section-heading">
+          <div>
+            <h2>Carga tu XML</h2>
+            <p>Selecciona uno o varios archivos XML para convertirlos a Excel.</p>
+          </div>
         </div>
-      </div>
 
-      <label class="dropzone" id="dropzone" for="xmlFile">
-        <span class="upload-icon" aria-hidden="true">↑</span>
-        <strong>Seleccionar archivo XML</strong>
-        <span>o arrastra y suelta el archivo aquí</span>
-        <input type="file" id="xmlFile" accept=".xml" multiple>
-      </label>
+        <label class="dropzone" id="dropzone" for="xmlFile">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>Seleccionar archivo XML</strong>
+          <span>o arrastra y suelta el archivo aquí</span>
 
-      <div class="separator"><span>O pega el contenido</span></div>
-      <label class="field-label" for="xmlText">Contenido del XML</label>
-      <textarea id="xmlText" spellcheck="false" placeholder="Pega aquí todo el contenido del archivo XML del ATS..."></textarea>
+          <input type="file" id="xmlFile" accept=".xml" multiple>
+        </label>
 
-      <div class="file-status" id="fileStatus" aria-live="polite">Todavía no has cargado ningún XML.</div>
-      <div class="actions">
-        <button class="button secondary" id="clearButton" type="button">Limpiar</button>
-        <button class="button primary" id="convertButton" type="button">Convertir y descargar Excel</button>
-      </div>
-      <div class="progress" id="progress" hidden>
-        <span class="spinner" aria-hidden="true"></span>
-        <span>Procesando el XML y creando el Excel...</span>
-      </div>
-      <div class="message" id="message" role="status" aria-live="polite"></div>
+        <div class="file-status" id="fileStatus" aria-live="polite">No hay archivos XML seleccionados.</div>
 
-      <div class="separator"><span></span></div>
+        <div class="actions">
+          <button class="button secondary" id="clearButton" type="button">Limpiar</button>
 
-      <div id="footer"></div> <!-- Inserta el pie de pagina -->
-    </section>
+          <button class="button primary" id="convertButton" type="button">Convertir y descargar Excel</button>
+        </div>
+
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+
+        <div id="footer"></div>
+
+      </section>
   </main>
-</body>
+
+  </body>
 </html>

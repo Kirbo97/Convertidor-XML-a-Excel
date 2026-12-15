@@ -30,7 +30,7 @@ async function cargarAnimacion() {
 async function cargarPagina() {
     document.body.style.overflow = "hidden";
 
-    await loadHTML("loading","/Guia-de-SOS-FOMT/Estructura/carga.html");
+    await loadHTML("loading","/Convertidor-XML-a-Excel/Estructura/carga.html");
 
     await cargarAnimacion();
 

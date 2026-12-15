@@ -1,4 +1,3 @@
-
 "use strict";
 
 // ======================================================
@@ -8,11 +7,9 @@
 const $ = (id) => document.getElementById(id);
 
 const fileInput = $("xmlFile");
-const xmlText = $("xmlText");
 const fileStatus = $("fileStatus");
 const message = $("message");
 const convertButton = $("convertButton");
-const progress = $("progress");
 const dropzone = $("dropzone");
 
 // ======================================================
@@ -68,114 +65,289 @@ const WIDTHS = {
 
 
 // ======================================================
-// COLUMNAS QUE SERÁN TEXTO
+// ENCABEZADOS QUE SERÁN TEXTO Y CENTRADO
 // ======================================================
 
-const TEXT_COLUMNS = {
-    compras: [
-        "A", "B", "C", "D", "E", "G", "H", "I",
-        "K", "Y", "Z", "AA", "AB", "AC", "AI",
-        "AJ", "AK", "AL"
-    ],
-
-    ventas: [
-        "A", "B", "C", "D", "E"
-    ],
-
-    ventasEstablecimiento: [
-        "A"
-    ]
-};
-
-
-// ======================================================
-// COLUMNAS QUE SERÁN NÚMEROS
-// ======================================================
-
-const ACCOUNTING_COLUMNS = {
-    compras: [
-        "L", "M", "N", "O", "P", "Q", "R", "S",
-        "T", "U", "V", "W", "X", "AF", "AG", "AH"
-    ],
-
-    ventas: [
-        "G", "H", "I", "J", "K", "L", "M"
-    ],
-
-    ventasEstablecimiento: [
-        "B", "C"
-    ]
-};
-
-
-// ======================================================
-// COLUMNAS QUE SERÁN FECHAS
-// ======================================================
-
-const DATE_COLUMNS = {
-    compras: ["J", "F", "AM"],
-    ventas: [],
-    ventasEstablecimiento: []
-};
+const TEXT_HEADERS = [
+    "codSustento",
+    "tpIdProv",
+    "idProv",
+    "tipoComprobante",
+    "tipoProv",
+    "denoProv",
+    "parteRel",
+    "establecimiento",
+    "puntoEmision",
+    "secuencial",
+    "autorizacion",
+    "pagoExterior_pagoLocExt",
+    "pagoExterior_paisEfecPago",
+    "pagoExterior_aplicConvDobTrib",
+    "pagoExterior_pagExtSujRetNorLeg",
+    "formasDePago_formaPago",
+    "estabRetencion1",
+    "ptoEmiRetencion1",
+    "secRetencion1",
+    "autRetencion1",
+    "pagoExterior_tipoRegi",
+    "pagoExterior_paisEfecPagoGen",
+    "docModificado",
+    "estabModificado",
+    "ptoEmiModificado",
+    "secModificado",
+    "autModificado",
+    "codEstab",
+    "tpIdCliente",
+    "idCliente",
+    "parteRelVtas",
+    "tipoEmision",
+    "numeroComprobantes"
+];
 
 
 // ======================================================
-// COLUMNAS QUE SOLAMENTE SE CENTRARÁN
+// ENCABEZADOS QUE SERÁN FECHA Y CENTRADO
 // ======================================================
 
-const CENTER_COLUMNS = {
-    compras: ["J", "AD", "AE"],
-    ventas: ["F", "N"],
-    ventasEstablecimiento: ["A"]
-};
+const DATE_HEADERS = [
+    "fechaRegistro",
+    "fechaEmision",
+    "fechaEmiRet1"
+];
 
 
 // ======================================================
-// FORMATO DE COLUMNAS
+// ENCABEZADOS QUE SERÁN NÚMEROS Y DERECHA
 // ======================================================
 
-function applyColumnFormats(ws, sectionKey) {
+const ACCOUNTING_HEADERS = [
+    "baseNoGraIva",
+    "baseImponible",
+    "baseImpGrav",
+    "baseImpExe",
+    "montoIce",
+    "montoIva",
+    "valRetBien10",
+    "valRetServ20",
+    "valorRetBienes",
+    "valRetServ50",
+    "valorRetServicios",
+    "valRetServ100",
+    "totbasesImpReemb",
+    "air_detalleAir_codRetAir",
+    "air_detalleAir_baseImpAir",
+    "air_detalleAir_porcentajeAir",
+    "air_detalleAir_valRetAir",
+    "valorRetRenta",
+    "valorRetIva",
+    "ventasEstab",
+    "ivaComp"
+];
 
-    // FORMATO TEXTO Y CENTRADO
 
-    const textColumns = TEXT_COLUMNS[sectionKey] || [];
+// ======================================================
+// FORMATO DE COLUMNAS SEGÚN SUS ENCABEZADOS
+// ======================================================
 
-    textColumns.forEach(letter => {
+function normalizeHeader(value) {
 
-        const column = ws.getColumn(letter);
+    return String(value ?? "")
+        .trim()
+        .toLowerCase();
 
-        column.numFmt = "@";
+}
 
-        column.alignment = {
+
+function parseDateValue(value) {
+
+    if (value instanceof Date && !Number.isNaN(value.getTime())) {
+        return value;
+    }
+
+    const text = String(value ?? "").trim();
+
+    if (!text) {
+        return null;
+    }
+
+    // Formato día/mes/año: DD/MM/YYYY.
+
+    let match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+
+    if (match) {
+
+        const day = Number(match[1]);
+        const month = Number(match[2]);
+        const year = Number(match[3]);
+
+        const date = new Date(Date.UTC(year, month - 1, day));
+
+        if (
+            date.getUTCDate() === day &&
+            date.getUTCMonth() === month - 1 &&
+            date.getUTCFullYear() === year
+        ) {
+            return date;
+        }
+
+        return null;
+
+    }
+
+    // Formato ISO: YYYY-MM-DD, incluso si incluye hora.
+
+    match = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+
+    if (match) {
+
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+
+        const date = new Date(Date.UTC(year, month - 1, day));
+
+        if (
+            date.getUTCDate() === day &&
+            date.getUTCMonth() === month - 1 &&
+            date.getUTCFullYear() === year
+        ) {
+            return date;
+        }
+
+    }
+
+    return null;
+
+}
+
+
+function applyColumnFormats(ws) {
+
+    // La hoja Datos generales queda completamente excluida.
+
+    if (ws.name === "Datos generales") {
+        return;
+    }
+
+
+    // TODOS LOS ENCABEZADOS DE LA FILA 1: TEXTO Y CENTRADO.
+
+    for (let col = 1; col <= ws.columnCount; col++) {
+
+        const headerCell = ws.getRow(1).getCell(col);
+
+        headerCell.numFmt = "@";
+
+        headerCell.alignment = {
             horizontal: "center",
-            vertical: "middle"
+            vertical: "middle",
+            wrapText: true
         };
 
-    });
+    }
 
 
-    // FORMATO CONTABILIDAD Y DERECHA
+    // PREPARAR LOS ENCABEZADOS PARA IDENTIFICAR LAS COLUMNAS.
 
-    const accountingColumns = ACCOUNTING_COLUMNS[sectionKey] || [];
+    const textHeaders = new Set(TEXT_HEADERS.map(normalizeHeader));
+    const dateHeaders = new Set(DATE_HEADERS.map(normalizeHeader));
+    const accountingHeaders = new Set(ACCOUNTING_HEADERS.map(normalizeHeader));
 
-    accountingColumns.forEach(letter => {
 
-        const column = ws.getColumn(letter);
+    // RECORRER LAS COLUMNAS Y APLICAR EL FORMATO CORRESPONDIENTE.
 
-        column.numFmt = "#,##0.00";
+    for (let col = 1; col <= ws.columnCount; col++) {
 
-        column.alignment = {
-            horizontal: "right",
-            vertical: "middle"
-        };
+        const header = normalizeHeader(ws.getRow(1).getCell(col).value);
+        const column = ws.getColumn(col);
 
-        // Convierte los valores de texto a números.
 
-        for (let row = 2; row <= ws.rowCount; row++) {
+        // TEXTO Y CENTRADO.
 
-            const cell = ws.getCell(`${letter}${row}`);
+        if (textHeaders.has(header)) {
 
-            if (cell.value !== null && cell.value !== "") {
+            column.numFmt = "@";
+
+            column.alignment = {
+                horizontal: "center",
+                vertical: "middle"
+            };
+
+            for (let row = 2; row <= ws.rowCount; row++) {
+
+                const cell = ws.getRow(row).getCell(col);
+
+                if (cell.value !== null && cell.value !== undefined) {
+                    cell.value = String(cell.value);
+                }
+
+            }
+
+        }
+
+
+        // EXCEPCIÓN: denoProv SE ALINEA A LA IZQUIERDA.
+
+        if (header === "denoprov") {
+
+            column.numFmt = "@";
+
+            column.alignment = {
+                horizontal: "left",
+                vertical: "middle"
+            };
+
+        }
+
+
+        // FECHA Y CENTRADO.
+
+        if (dateHeaders.has(header)) {
+
+            column.numFmt = "dd/mm/yyyy";
+
+            column.alignment = {
+                horizontal: "center",
+                vertical: "middle"
+            };
+
+            for (let row = 2; row <= ws.rowCount; row++) {
+
+                const cell = ws.getRow(row).getCell(col);
+
+                if (cell.value === null || cell.value === "") {
+                    continue;
+                }
+
+                const date = parseDateValue(cell.value);
+
+                if (date) {
+                    cell.value = date;
+                }
+
+            }
+
+        }
+
+
+        // NÚMERO CON DOS DECIMALES Y ALINEACIÓN A LA DERECHA.
+
+        if (accountingHeaders.has(header)) {
+
+            column.numFmt = "#,##0.00";
+
+            column.alignment = {
+                horizontal: "right",
+                vertical: "middle"
+            };
+
+            for (let row = 2; row <= ws.rowCount; row++) {
+
+                const cell = ws.getRow(row).getCell(col);
+
+                if (cell.value === null || cell.value === "") {
+                    continue;
+                }
 
                 const number = Number(cell.value);
 
@@ -187,102 +359,9 @@ function applyColumnFormats(ws, sectionKey) {
 
         }
 
-    });
-
-
-    // SOLO CENTRADO
-
-    const centerColumns = CENTER_COLUMNS[sectionKey] || [];
-
-    centerColumns.forEach(letter => {
-
-        ws.getColumn(letter).alignment = {
-            horizontal: "center",
-            vertical: "middle"
-        };
-
-    });
-
-
-    // FORMATO FECHA Y CENTRADO
-
-    const dateColumns = DATE_COLUMNS[sectionKey] || [];
-
-    dateColumns.forEach(letter => {
-
-        const column = ws.getColumn(letter);
-
-        column.numFmt = "dd/mm/yyyy";
-
-        column.alignment = {
-            horizontal: "center",
-            vertical: "middle"
-        };
-
-        for (let row = 2; row <= ws.rowCount; row++) {
-
-            const cell = ws.getCell(`${letter}${row}`);
-
-            if (cell.value === null || cell.value === "") {
-                continue;
-            }
-
-            const parts = String(cell.value).split("/");
-
-            if (parts.length === 3) {
-
-                const day = Number(parts[0]);
-                const month = Number(parts[1]);
-                const year = Number(parts[2]);
-
-                const date = new Date(
-                    Date.UTC(year, month - 1, day)
-                );
-
-                if (
-                    date.getUTCDate() === day &&
-                    date.getUTCMonth() === month - 1 &&
-                    date.getUTCFullYear() === year
-                ) {
-
-                    cell.value = date;
-
-                }
-
-            }
-
-        }
-
-    });
-
-
-    // LAS SECCIONES NUEVAS SE CONSERVAN COMO TEXTO
-    // Y SUS COLUMNAS SE CENTRAN AUTOMÁTICAMENTE.
-
-    if (
-        !TEXT_COLUMNS[sectionKey] &&
-        !ACCOUNTING_COLUMNS[sectionKey] &&
-        !DATE_COLUMNS[sectionKey] &&
-        !CENTER_COLUMNS[sectionKey]
-    ) {
-
-        for (let col = 1; col <= ws.columnCount; col++) {
-
-            const column = ws.getColumn(col);
-
-            column.numFmt = "@";
-
-            column.alignment = {
-                horizontal: "center",
-                vertical: "middle"
-            };
-
-        }
-
     }
 
 }
-
 
 // ======================================================
 // FUNCIONES PARA LEER EL XML
@@ -313,7 +392,7 @@ function parseXml(xmlString) {
     ) {
 
         throw new Error(
-            "El texto no parece ser un XML válido del ATS del SRI. Verifica que hayas copiado el XML completo."
+            "El archivo no parece ser un XML válido del ATS del SRI. Verifica que hayas seleccionado el archivo correcto."
         );
 
     }
@@ -475,6 +554,7 @@ function setHeader(row) {
     });
 
 }
+
 
 // ======================================================
 // CONFIGURAR DISEÑO DE LAS HOJAS
@@ -690,10 +770,9 @@ function addDataSheet(workbook, section) {
 
     // Aplica los formatos correspondientes.
 
-    applyColumnFormats(ws, sectionKey);
+    applyColumnFormats(ws);
 
 }
-
 
 // ======================================================
 // CONSTRUIR EL ARCHIVO EXCEL
@@ -833,14 +912,12 @@ async function convertAndDownload() {
         fileInput.files || []
     );
 
-    const pastedContent = xmlText.value.trim();
+    // Verificar que se hayan seleccionado archivos XML.
 
-    // Si no hay archivos seleccionados, utiliza el XML pegado.
-
-    if (!files.length && !pastedContent) {
+    if (!files.length) {
 
         showMessage(
-            "Selecciona un archivo XML o pega primero su contenido.",
+            "Selecciona primero uno o varios archivos XML.",
             "error"
         );
 
@@ -850,56 +927,40 @@ async function convertAndDownload() {
 
     convertButton.disabled = true;
 
-    progress.hidden = false;
-
     try {
 
         const results = [];
 
         // PROCESAR LOS ARCHIVOS SELECCIONADOS.
 
-        if (files.length) {
+        for (let i = 0; i < files.length; i++) {
 
-            for (let i = 0; i < files.length; i++) {
+            const file = files[i];
 
-                const file = files[i];
+            if (!/\.xml$/i.test(file.name) && !/xml/i.test(file.type)) {
 
-                if (!/\.xml$/i.test(file.name) && !/xml/i.test(file.type)) {
-
-                    throw new Error(
-                        `El archivo "${file.name}" no tiene formato XML.`
-                    );
-
-                }
-
-                const content = await file.text();
-
-                const counts = await processXmlContent(
-                    content,
-                    file.name
+                throw new Error(
+                    `El archivo "${file.name}" no tiene formato XML.`
                 );
-
-                results.push(
-                    `${file.name}: ${counts}`
-                );
-
-                // Pequeña pausa entre descargas múltiples.
-
-                await new Promise(resolve => {
-                    setTimeout(resolve, 300);
-                });
 
             }
 
-        } else {
-
-            // PROCESAR EL XML PEGADO MANUALMENTE.
+            const content = await file.text();
 
             const counts = await processXmlContent(
-                pastedContent
+                content,
+                file.name
             );
 
-            results.push(counts);
+            results.push(
+                `${file.name}: ${counts}`
+            );
+
+            // Pequeña pausa entre descargas múltiples.
+
+            await new Promise(resolve => {
+                setTimeout(resolve, 300);
+            });
 
         }
 
@@ -920,8 +981,6 @@ async function convertAndDownload() {
     } finally {
 
         convertButton.disabled = false;
-
-        progress.hidden = true;
 
     }
 
@@ -954,44 +1013,27 @@ function hideMessage() {
 // SELECCIÓN DE ARCHIVOS
 // ======================================================
 
-fileInput.addEventListener("change", async () => {
+fileInput.addEventListener("change", () => {
 
-    const files = Array.from(
-        fileInput.files || []
-    );
+    const files = Array.from( fileInput.files || [] );
 
     if (!files.length) {
+        fileStatus.textContent = "Todavía no has cargado ningún XML.";
+
         return;
     }
 
-    try {
+    if (files.length === 1) {
 
-        // Muestra el contenido del primer XML en el cuadro de texto.
+        fileStatus.textContent = "1 archivo XML seleccionado correctamente.";
 
-        xmlText.value = await files[0].text();
+    } else {
 
-        if (files.length === 1) {
-
-            fileStatus.textContent =
-                `Archivo cargado: ${files[0].name} (${Math.ceil(files[0].size / 1024)} KB)`;
-
-        } else {
-
-            fileStatus.textContent =
-                `${files.length} archivos XML seleccionados. Se generará un Excel por cada archivo.`;
-
-        }
-
-        hideMessage();
-
-    } catch {
-
-        showMessage(
-            "No se pudo leer el archivo. Intenta abrirlo y pegar su contenido.",
-            "error"
-        );
+        fileStatus.textContent = `${files.length} archivos XML seleccionados correctamente.`;
 
     }
+
+    hideMessage();
 
 });
 
@@ -1003,8 +1045,6 @@ fileInput.addEventListener("change", async () => {
 $("clearButton").addEventListener("click", () => {
 
     fileInput.value = "";
-
-    xmlText.value = "";
 
     fileStatus.textContent =
         "Todavía no has cargado ningún XML.";
@@ -1044,7 +1084,7 @@ dropzone.addEventListener("dragleave", () => {
 });
 
 
-dropzone.addEventListener("drop", async event => {
+dropzone.addEventListener("drop", event => {
 
     event.preventDefault();
 
@@ -1090,19 +1130,13 @@ dropzone.addEventListener("drop", async event => {
 
         fileInput.files = dataTransfer.files;
 
-        // Muestra el contenido del primer XML.
-
-        xmlText.value = await files[0].text();
-
         if (files.length === 1) {
 
-            fileStatus.textContent =
-                `Archivo cargado: ${files[0].name} (${Math.ceil(files[0].size / 1024)} KB)`;
+            fileStatus.textContent = "1 archivo XML seleccionado correctamente.";
 
         } else {
 
-            fileStatus.textContent =
-                `${files.length} archivos XML seleccionados. Se generará un Excel por cada archivo.`;
+            fileStatus.textContent = `${files.length} archivos XML seleccionados correctamente.`;
 
         }
 

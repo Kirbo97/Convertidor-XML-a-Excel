@@ -1,3 +1,4 @@
+
 @import url('Pantalla_carga.css');
 @import url('Footer_y_Nav.css');
 
@@ -33,21 +34,6 @@ body {
   margin: 0 auto 28px;
 }
 
-.brand-icon {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 14px;
-  border-radius: 16px;
-  background: var(--blue);
-  color: white;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  box-shadow: 0 8px 20px #1f4e7826;
-}
-
 .eyebrow {
   margin: 0 0 8px;
   color: var(--blue);
@@ -58,7 +44,7 @@ body {
 
 h1 {
   margin: 0;
-  font-size: clamp(27px, 5vw, 38px);
+  font-size: clamp(27px, 5vw, 30px);
   letter-spacing: -1px; 
 }
 
@@ -131,53 +117,11 @@ h1 {
 
 input[type="file"] { display: none; }
 
-.separator {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 0;
-  color: #8a95a5;
-  font-size: 12px;
-}
-
-.separator::before, .separator::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: var(--line);
-}
-
-.field-label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-textarea {
-  display: block;
-  width: 100%;
-  min-height: 190px;
-  resize: vertical;
-  padding: 13px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  outline: none;
-  color: var(--ink);
-  background: #fff;
-  font: 12px/1.5 Consolas, monospace;
-}
-
-textarea:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px #1f4e7815;
-}
-
 .file-status {
   margin-top: 10px;
   min-height: 18px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   overflow-wrap: anywhere;
 }
 
@@ -218,26 +162,6 @@ textarea:focus {
 }
 
 .secondary:hover { background: var(--pale); }
-
-.progress { 
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.spinner {
-  width: 17px;
-  height: 17px;
-  border: 2px solid #d6e0eb;
-  border-top-color: var(--blue);
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
 
 .message {
   display: none;
