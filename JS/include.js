@@ -1,0 +1,60 @@
+// Evitar que el navegador restaure la posición anterior 
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+async function loadHTML(id, file) {
+    const response = await fetch(file);
+    if (!response.ok) { throw new Error("No se pudo cargar: " + file); }
+    const data = await response.text();
+    document.getElementById(id).innerHTML = data;
+}
+
+async function CargarAnimación() {
+    return new Promise(function (resolve) {
+        const imagen = new Image();
+        imagen.src = "/Convertidor-XML-a-Excel/IMG/Carga.png";
+        imagen.onload = function () {
+            document.getElementById("loading-animation").innerHTML =
+                '<img src="/Convertidor-XML-a-Excel/IMG/Carga.png" alt="Cargando..." class="loading-image">';
+            resolve();
+        };
+
+        imagen.onerror = function () {
+            document.getElementById("loading-animation").innerHTML = '<div class="loader"></div>';
+            resolve();
+        };
+    });
+}
+
+async function cargarPagina() {
+    document.body.style.overflow = "hidden";
+
+    await loadHTML("loading","/Convertidor-XML-a-Excel/Estructura/carga.html");
+
+    await CargarAnimación();
+
+    await Promise.all([ loadHTML("footer","/Convertidor-XML-a-Excel/Estructura/footer.html") ]);
+
+    const imágenes = document.images;
+
+    await Promise.all(
+        Array.from(imágenes).map(function (imagen) {
+
+            if (imagen.complete) { return Promise.resolve(); }
+
+            return new Promise(function (resolve) {
+                imagen.addEventListener("load", resolve);
+                imagen.addEventListener("error", resolve);
+            });
+        })
+    );
+
+    // Regresar al inicio de la página
+    window.scrollTo(0, 0);
+
+    document.getElementById("loading").style.display = "none";
+    document.body.style.overflow = "";
+}
+
+cargarPagina();

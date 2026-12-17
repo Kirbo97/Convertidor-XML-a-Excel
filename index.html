@@ -1,79 +1,66 @@
-<!DOCTYPE html>
-<html lang="en"> 
-    <head> <!-- es el cerebro de la pagina web -->
-        <meta charset="UTF-8">   <!-- Para usar la escritura latina -->
-        <title>Encriptador y Desencriptador</title> <!-- Da nombre a la pagina -->
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="shortcut icon" href="/Encriptador-de-texto/IMG/Kirbo.ico"> <!-- Da icono a la pestaña de la pagina -->
-        <link rel="stylesheet" href="/Encriptador-de-texto/CSS/reset.css"> <!-- Conecta el archivo CSS para ser usado en la pagina --><!-- Este CSS es para quitar los diseños que están por defectos-->
-        <link rel="stylesheet" href="/Encriptador-de-texto/CSS/style.css"> <!-- Conecta el archivo CSS para ser usado en la pagina --><!-- Este CSS es para darle forma y diseño a nuestra pagina-->
-        <script type="text/javascript" src="/Encriptador-de-texto/JS/funciones.js"></script> <!-- Conecta el archivo js para ser usado en la pagina --><!-- Este sj contiene las funciones de encriptar y desencriptar de la pagina-->
-        <script type="text/javascript" src="/Encriptador-de-texto/JS/include.js" defer></script> <!-- Conecta el archivo js para ser usado en la pagina --><!-- Este sj contiene la función de insertar el nav y footer a la pagina-->    
-    </head>
-    
-    <body>
-        <!-- Pantalla de carga -->
-        <div id="loading"></div>
 
-        <div id="content">
-            <main>
-                <div class="móvil">
-                    <form class="inicio_form"> <!-- Para crear formulario en mi pagina -->
-                        <div> <img src="IMG/logo.png"  alt="logo" class="alura"></img> </div><!-- Conecta el archivo jpg para ser usado en la pagina-->
-                        
-                        <h1>Encriptador y Desencriptador de palabras</h1> <!-- Para titulo que se visualiza -->
-                        
-                        <div class="inicio">
-                            <!-- Usar el mismo nombre del for e id ayuda a que estén entrelazados -->
-                            <label for="frase">Ingrese una palabra</label> <!-- muestra texto en pantalla de un formulario-->
-                            <textarea id="frase" name="" type="text" onkeyup="remplazar(this)" placeholder="Ingrese una palabra"></textarea>
-                            <!-- crea un cuadro para ingresar texto y que sea obligatorio de llenar dentro de un formulario, ademas tendrá una función que se estará cumpliendo consecutivamente-->
-                        </div> 
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convierte archivos XML del ATS del SRI a Excel directamente en tu navegador.">
+    <title>Convertidor XML ATS a Excel</title>
+    <link rel="stylesheet" href="/Convertidor-XML-a-Excel/CSS/styles.css">
+    <link rel="shortcut icon" href="/Convertidor-XML-a-Excel/IMG/Kirbo.ico"/>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="/Convertidor-XML-a-Excel/JS/funciones.js" defer></script>
+    <script src="/Convertidor-XML-a-Excel/JS/include.js" defer></script>
+  </head>
 
-                        <img src="IMG/infor.png"  alt="infor" style="width: 228.99px;"></img><!-- Conecta el archivo jpg para ser usado en la pagina-->
-        
-                        <button type="button" onclick="encriptar()" id="enc">Encriptar</button> <!-- crea un botón que al ser presionado va a ejecutar una función del js-->
-                        <button type="button" onclick="desencriptar()" id="desen">Desencriptar</button>
-                    </form>
-        
-                    <form class="mostrar" id="cuadro_dos"> <!-- Para crear formulario en mi pagina -->
-                        <div style="text-align: center;"> <img src="IMG/vació.png" id="búsqueda"></img>  </div><!-- Conecta el archivo jpg para ser usado en la pagina-->
-                       
-                        <h1 id="mensaje">Ningún texto fue encontrado</h1> <!-- Para titulo que se visualiza -->
-                                        
-                        <div class="codificar"><textarea id="respuesta"  type="text" placeholder="!Ingrese un texto para comenzar." disabled="disabled"></textarea></div> <!-- muestra texto en pantalla de un formulario y sera el encargado de mostrar el resultado de la codificación y decodificación -->
-                        
-                        <button type="button" onclick="copiar()" disabled="disabled" id="cop">Copiar</button><!-- crea un botón que al ser presionado va a ejecutar una función del js-->
-                    </form>
-                </div>
+  <body>
 
-            </main>
-    
-            <footer>
-                <section class="pie"> <p class="copyright">© Copyright Fabian Daquilema - 2024</p> </section>
-            
-                <section style="display: flex; margin: 14px 0 5px 0; justify-content: space-evenly;align-content: center;">
-                    <div>
-                        <a href="https://www.twitch.tv/el_kirbo1997" target="_blank"><img src="IMG/twitch.png" alt="Twitch" class="enlace"></img></a> <!-- Conecta el archivo jpg para ser usado en la pagina para usarlo como hipervínculo y le doy un nombre a esa imagen-->
-                    </div>
-                    
-                    <div>
-                        <a href="https://www.linkedin.com/in/fabian-daquilema-aguayo-8b4745134" target="_blank"><img src="IMG/linkedin.png" alt="LinkedIn" class="enlace"></img></a> <!-- Conecta el archivo jpg para ser usado en la pagina para usarlo como hipervínculo y le doy un nombre a esa imagen-->
-                    </div>
-                
-                    <div>
-                        <a href="https://kirbo97.github.io/Portafolio/"><img src="IMG/Home.png" alt="Menu" class="enlace"></img></a> <!-- Conecta el archivo jpg para ser usado en la pagina para usarlo como hipervínculo y le doy un nombre a esa imagen-->
-                    </div>
-    
-                    <div>
-                        <a href="https://www.youtube.com/@El_kirbo1997" target="_blank"><img src="IMG/youtube.png"  alt="YouTube" class="enlace"></img></a> <!-- Conecta el archivo jpg para ser usado en la pagina para usarlo como hipervínculo y le doy un nombre a esa imagen-->
-                    </div>
-    
-                    <div>
-                        <a href="https://github.com/Kirbo97?tab=repositories" target="_blank"><img src="IMG/GitHub-v2.png" alt="Github" class="enlace"></img></a> <!-- Conecta el archivo jpg para ser usado en la pagina para usarlo como hipervínculo y le doy un nombre a esa imagen-->
-                    </div>
-                </section>
-            </footer> 
-        </div>    
-    </body>
+    <div id="loading"></div>
+
+    <main class="container">
+
+      <header class="hero">
+        <div> <img src="/Convertidor-XML-a-Excel/IMG/Conversor XML a Excel ATS SRI.png" width="85px" height="75px"/> </div>
+
+        <h1>Convertidor de Reportes ATS de XML a Excel</h1>
+
+        <p class="intro">
+          Este convertidor solo funciona con los XML de los Reportes de ATS,
+          cualquier otro no generará el Excel correctamente.
+        </p>
+      </header>
+
+      <section class="panel">
+
+        <div class="section-heading">
+          <div>
+            <h2>Carga tu XML</h2>
+            <p>Selecciona uno o varios archivos XML para convertirlos a Excel.</p>
+          </div>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="xmlFile">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>Seleccionar archivo XML</strong>
+          <span>o arrastra y suelta el archivo aquí</span>
+
+          <input type="file" id="xmlFile" accept=".xml" multiple>
+        </label>
+
+        <div class="file-status" id="fileStatus" aria-live="polite">No hay archivos XML seleccionados.</div>
+
+        <div class="actions">
+          <button class="button secondary" id="clearButton" type="button">Limpiar</button>
+
+          <button class="button primary" id="convertButton" type="button">Convertir y descargar Excel</button>
+        </div>
+
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+
+        <div id="footer"></div>
+
+      </section>
+  </main>
+
+  </body>
 </html>
