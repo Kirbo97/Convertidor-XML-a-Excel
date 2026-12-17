@@ -3,20 +3,20 @@ if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
 }
 
-async function loadHTML(id, file) {
-    const response = await fetch(file);
+async function loadHTML(id, file) { 
+    const response = await fetch(file); 
     if (!response.ok) { throw new Error("No se pudo cargar: " + file); }
-    const data = await response.text();
-    document.getElementById(id).innerHTML = data;
-}
+    const data = await response.text(); 
+    document.getElementById(id).innerHTML = data; 
+} 
 
-async function cargarAnimacion() {
+async function CargarAnimación() {
     return new Promise(function (resolve) {
         const imagen = new Image();
-        imagen.src = "/Convertidor-XML-a-Excel/IMG/Carga.png";
+        imagen.src = "/Encriptador-de-texto/IMG/Carga.png";
         imagen.onload = function () {
             document.getElementById("loading-animation").innerHTML =
-                '<img src="/Convertidor-XML-a-Excel/IMG/Carga.png" alt="Cargando..." class="loading-image">';
+                '<img src="/Encriptador-de-texto/IMG/Carga.png" alt="Cargando..." class="loading-image">';
             resolve();
         };
 
@@ -30,16 +30,14 @@ async function cargarAnimacion() {
 async function cargarPagina() {
     document.body.style.overflow = "hidden";
 
-    await loadHTML("loading","/Convertidor-XML-a-Excel/Estructura/carga.html");
+    await loadHTML("loading", "/Encriptador-de-texto/Estructura/carga.html");
 
-    await cargarAnimacion();
+    await CargarAnimación();
 
-    await Promise.all([ loadHTML("footer","/Convertidor-XML-a-Excel/Estructura/footer.html") ]);
-
-    const imagenes = document.images;
+    const imágenes = document.images;
 
     await Promise.all(
-        Array.from(imagenes).map(function (imagen) {
+        Array.from(imágenes).map(function (imagen) {
 
             if (imagen.complete) { return Promise.resolve(); }
 
